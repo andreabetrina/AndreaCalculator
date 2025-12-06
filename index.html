@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#9f7aea">
+    <meta name="description" content="CalcX - Professional calculator web application with scientific features, unit converter, currency converter, and more">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CalcX">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>CalcX</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">CalcX</h1>
+            <div class="header-controls">
+                <button id="themeToggle" class="theme-btn" title="Change Theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button id="voiceBtn" class="voice-btn" title="Voice Input">
+                    <span class="voice-icon">🎤</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="standard">Standard</button>
+            <button class="tab-btn" data-tab="scientific">Scientific</button>
+            <button class="tab-btn" data-tab="converter">Converter</button>
+            <button class="tab-btn" data-tab="currency">Currency</button>
+            <button class="tab-btn" data-tab="history">History</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Standard Calculator Tab -->
+            <section class="tab-content active" id="standard">
+                <div class="calculator-card">
+                    <div class="display-container">
+                        <div class="display-expression" id="expression"></div>
+                        <div class="display-result" id="result">0</div>
+                    </div>
+                    
+                    <div class="buttons-grid">
+                        <button class="btn btn-function" onclick="clearAll()">C</button>
+                        <button class="btn btn-function" onclick="backspace()">⌫</button>
+                        <button class="btn btn-function" onclick="appendOperator('%')">%</button>
+                        <button class="btn btn-operator" onclick="appendOperator('/')">÷</button>
+                        
+                        <button class="btn btn-number" onclick="appendNumber('7')">7</button>
+                        <button class="btn btn-number" onclick="appendNumber('8')">8</button>
+                        <button class="btn btn-number" onclick="appendNumber('9')">9</button>
+                        <button class="btn btn-operator" onclick="appendOperator('*')">×</button>
+                        
+                        <button class="btn btn-number" onclick="appendNumber('4')">4</button>
+                        <button class="btn btn-number" onclick="appendNumber('5')">5</button>
+                        <button class="btn btn-number" onclick="appendNumber('6')">6</button>
+                        <button class="btn btn-operator" onclick="appendOperator('-')">-</button>
+                        
+                        <button class="btn btn-number" onclick="appendNumber('1')">1</button>
+                        <button class="btn btn-number" onclick="appendNumber('2')">2</button>
+                        <button class="btn btn-number" onclick="appendNumber('3')">3</button>
+                        <button class="btn btn-operator" onclick="appendOperator('+')">+</button>
+                        
+                        <button class="btn btn-number" onclick="appendNumber('0')">0</button>
+                        <button class="btn btn-number" onclick="appendNumber('.')">.</button>
+                        <button class="btn btn-function" onclick="appendOperator('(')">(</button>
+                        <button class="btn btn-function" onclick="appendOperator(')')">)</button>
+                        
+                        <button class="btn btn-equals" onclick="calculate()" style="grid-column: span 4">=</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scientific Calculator Tab -->
+            <section class="tab-content" id="scientific">
+                <div class="calculator-card">
+                    <div class="display-container">
+                        <div class="display-expression" id="sci-expression"></div>
+                        <div class="display-result" id="sci-result">0</div>
+                    </div>
+                    
+                    <div class="scientific-grid">
+                        <!-- Row 1 -->
+                        <button class="btn btn-function" onclick="scientificClear()">C</button>
+                        <button class="btn btn-function" onclick="scientificBackspace()">⌫</button>
+                        <button class="btn btn-sci" onclick="appendScientific('Math.PI')">π</button>
+                        <button class="btn btn-sci" onclick="appendScientific('Math.E')">e</button>
+                        
+                        <!-- Row 2 -->
+                        <button class="btn btn-sci" onclick="appendScientificFunc('Math.sin')">sin</button>
+                        <button class="btn btn-sci" onclick="appendScientificFunc('Math.cos')">cos</button>
+                        <button class="btn btn-sci" onclick="appendScientificFunc('Math.tan')">tan</button>
+                        <button class="btn btn-sci" onclick="appendScientificFunc('Math.sqrt')">√</button>
+                        
+                        <!-- Row 3 -->
+                        <button class="btn btn-sci" onclick="appendScientificFunc('Math.asin')">sin⁻¹</button>
+                        <button class="btn btn-sci" onclick="appendScientificFunc('Math.acos')">cos⁻¹</button>
+                        <button class="btn btn-sci" onclick="appendScientificFunc('Math.atan')">tan⁻¹</button>
+                        <button class="btn btn-sci" onclick="scientificSquare()">x²</button>
+                        
+                        <!-- Row 4 -->
+                        <button class="btn btn-sci" onclick="appendScientificFunc('Math.log10')">log</button>
+                        <button class="btn btn-sci" onclick="appendScientificFunc('Math.log')">ln</button>
+                        <button class="btn btn-sci" onclick="scientificCube()">x³</button>
+                        <button class="btn btn-sci" onclick="scientificPower()">x^y</button>
+                        
+                        <!-- Row 5 -->
+                        <button class="btn btn-sci" onclick="scientificFactorial()">x!</button>
+                        <button class="btn btn-sci" onclick="scientificAbs()">|x|</button>
+                        <button class="btn btn-function" onclick="appendScientific('(')">(</button>
+                        <button class="btn btn-function" onclick="appendScientific(')')">)</button>
+                        
+                        <!-- Number Pad -->
+                        <button class="btn btn-number" onclick="appendScientific('7')">7</button>
+                        <button class="btn btn-number" onclick="appendScientific('8')">8</button>
+                        <button class="btn btn-number" onclick="appendScientific('9')">9</button>
+                        <button class="btn btn-operator" onclick="appendScientific('/')">÷</button>
+                        
+                        <button class="btn btn-number" onclick="appendScientific('4')">4</button>
+                        <button class="btn btn-number" onclick="appendScientific('5')">5</button>
+                        <button class="btn btn-number" onclick="appendScientific('6')">6</button>
+                        <button class="btn btn-operator" onclick="appendScientific('*')">×</button>
+                        
+                        <button class="btn btn-number" onclick="appendScientific('1')">1</button>
+                        <button class="btn btn-number" onclick="appendScientific('2')">2</button>
+                        <button class="btn btn-number" onclick="appendScientific('3')">3</button>
+                        <button class="btn btn-operator" onclick="appendScientific('-')">-</button>
+                        
+                        <button class="btn btn-number" onclick="appendScientific('0')">0</button>
+                        <button class="btn btn-number" onclick="appendScientific('.')">.</button>
+                        <button class="btn btn-operator" onclick="appendScientific('%')">%</button>
+                        <button class="btn btn-operator" onclick="appendScientific('+')">+</button>
+                        
+                        <button class="btn btn-equals" onclick="scientificCalculate()" style="grid-column: span 4">=</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Unit Converter Tab -->
+            <section class="tab-content" id="converter">
+                <div class="converter-card">
+                    <h2 class="converter-title">Unit Converter</h2>
+                    
+                    <div class="converter-type">
+                        <label for="converterType">Type:</label>
+                        <select id="converterType" onchange="updateConverterUnits()">
+                            <option value="length">Length</option>
+                            <option value="weight">Weight</option>
+                            <option value="temperature">Temperature</option>
+                        </select>
+                    </div>
+                    
+                    <div class="converter-inputs">
+                        <div class="input-group">
+                            <label for="fromValue">From:</label>
+                            <input type="number" id="fromValue" oninput="convertUnits()" placeholder="Enter value">
+                            <select id="fromUnit"></select>
+                        </div>
+                        
+                        <div class="swap-btn-container">
+                            <button class="swap-btn" onclick="swapUnits()">⇄</button>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="toValue">To:</label>
+                            <input type="number" id="toValue" readonly>
+                            <select id="toUnit" onchange="convertUnits()"></select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Currency Converter Tab -->
+            <section class="tab-content" id="currency">
+                <div class="converter-card">
+                    <h2 class="converter-title">Currency Converter</h2>
+                    
+                    <div class="converter-inputs">
+                        <div class="input-group">
+                            <label for="currencyFromValue">Amount:</label>
+                            <input type="number" id="currencyFromValue" oninput="convertCurrency()" placeholder="Enter amount">
+                            <select id="currencyFrom" onchange="convertCurrency()">
+                                <option value="INR">INR - Indian Rupee</option>
+                                <option value="USD">USD - US Dollar</option>
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="GBP">GBP - British Pound</option>
+                            </select>
+                        </div>
+                        
+                        <div class="swap-btn-container">
+                            <button class="swap-btn" onclick="swapCurrency()">⇄</button>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="currencyToValue">Converted:</label>
+                            <input type="number" id="currencyToValue" readonly>
+                            <select id="currencyTo" onchange="convertCurrency()">
+                                <option value="USD">USD - US Dollar</option>
+                                <option value="INR">INR - Indian Rupee</option>
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="GBP">GBP - British Pound</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="currency-info">
+                        <p class="info-text">Exchange rates are approximate</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Tab -->
+            <section class="tab-content" id="history">
+                <div class="history-card">
+                    <div class="history-header">
+                        <h2 class="converter-title">Calculation History</h2>
+                        <div class="history-actions">
+                            <button class="btn-action" onclick="exportToPDF()">📄 Export PDF</button>
+                            <button class="btn-action btn-clear" onclick="clearHistory()">🗑️ Clear</button>
+                        </div>
+                    </div>
+                    
+                    <div class="history-list" id="historyList">
+                        <p class="empty-history">No calculations yet</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Theme Selector Modal -->
+        <div class="theme-modal" id="themeModal">
+            <div class="theme-modal-content">
+                <h3>Choose Theme</h3>
+                <div class="theme-options">
+                    <button class="theme-option" data-theme="light" onclick="changeTheme('light')">
+                        <span class="theme-preview light-preview"></span>
+                        <span>Light Mode</span>
+                    </button>
+                    <button class="theme-option" data-theme="dark" onclick="changeTheme('dark')">
+                        <span class="theme-preview dark-preview"></span>
+                        <span>Dark Mode</span>
+                    </button>
+                    <button class="theme-option" data-theme="neon" onclick="changeTheme('neon')">
+                        <span class="theme-preview neon-preview"></span>
+                        <span>Neon</span>
+                    </button>
+                    <button class="theme-option" data-theme="minimal" onclick="changeTheme('minimal')">
+                        <span class="theme-preview minimal-preview"></span>
+                        <span>Minimal</span>
+                    </button>
+                    <button class="theme-option" data-theme="gradient" onclick="changeTheme('gradient')">
+                        <span class="theme-preview gradient-preview"></span>
+                        <span>Gradient</span>
+                    </button>
+                </div>
+                <button class="close-modal" onclick="closeThemeModal()">Close</button>
+            </div>
+        </div>
+
+        <!-- Voice Input Indicator -->
+        <div class="voice-indicator" id="voiceIndicator">
+            <div class="voice-pulse"></div>
+            <p>Listening...</p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
